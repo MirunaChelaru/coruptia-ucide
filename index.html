@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CORUPȚIA UCIDE — A Transmedia Vision Document</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    /* ── Variables ─────────────────────────────────────────── */
+    :root {
+      --bg:         #0c0c0c;
+      --bg2:        #111111;
+      --bg3:        #161616;
+      --text:       #f0ebe0;
+      --muted:      #7a7060;
+      --red:        #8c1a1a;
+      --red2:       #b52828;
+      --gold:       #c4a070;
+      --border:     #242424;
+      --blank-bg:   #181818;
+      --blank-bdr:  #3a3a3a;
+      --ff-display: 'Playfair Display', Georgia, serif;
+      --ff-body:    'Inter', sans-serif;
+      --ff-mono:    'Space Mono', monospace;
+      --max:        720px;
+      --pad:        clamp(1.5rem, 5vw, 4rem);
+    }
+
+    /* ── Reset ─────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--ff-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Progress bar ──────────────────────────────────────── */
+    #progress {
+      position: fixed; top: 0; left: 0;
+      height: 2px; width: 0%;
+      background: var(--red2);
+      z-index: 100;
+      transition: width 0.1s linear;
+    }
+
+    /* ── Side navigation ───────────────────────────────────── */
+    #sidenav {
+      position: fixed; right: 1.5rem; top: 50%;
+      transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 0.6rem;
+      z-index: 50;
+    }
+    .nav-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--muted);
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+    }
+    .nav-dot:hover, .nav-dot.active {
+      background: var(--red2);
+      transform: scale(1.6);
+    }
+    .nav-dot::after {
+      content: attr(data-label);
+      position: absolute; right: 1.2rem; top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--ff-mono);
+      font-size: 0.6rem;
+      color: var(--muted);
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+    }
+    .nav-dot:hover::after { opacity: 1; }
+
+    /* ── Sections ──────────────────────────────────────────── */
+    section {
+      min-height: 100vh;
+      padding: var(--pad);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+    section:nth-child(even) { background: var(--bg2); }
+
+    .inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* ── Hero ──────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      background: var(--bg);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-eyebrow {
+      font-family: var(--ff-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      margin-bottom: 3rem;
+    }
+    .hero-title {
+      font-family: var(--ff-display);
+      font-size: clamp(4rem, 14vw, 11rem);
+      font-weight: 900;
+      line-height: 0.9;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title span { color: var(--red); }
+    .hero-sub {
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: var(--gold);
+      margin-bottom: 3rem;
+    }
+    .hero-meta {
+      font-family: var(--ff-mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      line-height: 2;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--ff-mono);
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 0.2em;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+    /* ── Chapter header ────────────────────────────────────── */
+    .ch-label {
+      font-family: var(--ff-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      color: var(--red);
+      margin-bottom: 1rem;
+    }
+    .ch-title {
+      font-family: var(--ff-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    .ch-subtitle {
+      font-family: var(--ff-display);
+      font-style: italic;
+      color: var(--gold);
+      font-size: 1.1rem;
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── Body text ─────────────────────────────────────────── */
+    .body-text { font-size: 1rem; line-height: 1.8; margin-bottom: 1.5rem; color: var(--text); }
+    .body-text + .body-text { margin-top: -0.5rem; }
+
+    /* ── Pull quote ────────────────────────────────────────── */
+    .pull-quote {
+      border-left: 3px solid var(--red);
+      padding: 1.5rem 2rem;
+      margin: 3rem 0;
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg3);
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: 1rem;
+      font-family: var(--ff-mono);
+      font-style: normal;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── Subheading ────────────────────────────────────────── */
+    .subhead {
+      font-family: var(--ff-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin: 2.5rem 0 1rem;
+      color: var(--text);
+    }
+    .subhead-mono {
+      font-family: var(--ff-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--red);
+      margin: 2.5rem 0 0.75rem;
+    }
+
+    /* ── Table ─────────────────────────────────────────────── */
+    .table-wrap { overflow-x: auto; margin: 2rem 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th {
+      text-align: left;
+      padding: 0.7rem 1rem;
+      font-family: var(--ff-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:hover td { background: var(--bg3); }
+    .td-label { color: var(--gold); font-weight: 500; }
+
+    /* ── Divider ───────────────────────────────────────────── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2.5rem 0;
+    }
+    .divider-red {
+      border-top-color: var(--red);
+      opacity: 0.4;
+    }
+
+    /* ── Annotation ────────────────────────────────────────── */
+    .annotation {
+      font-family: var(--ff-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      line-height: 1.6;
+      padding: 1rem 1.2rem;
+      border-left: 1px solid var(--border);
+      margin: 1.5rem 0;
+    }
+
+    /* ── Blank fill-in areas ───────────────────────────────── */
+    .blank {
+      background: var(--blank-bg);
+      border: 1.5px dashed var(--blank-bdr);
+      padding: 2rem;
+      margin: 2rem 0;
+      min-height: 120px;
+      position: relative;
+    }
+    .blank-label {
+      font-family: var(--ff-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--red);
+      margin-bottom: 0.75rem;
+    }
+    .blank-prompt {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .blank-large { min-height: 240px; }
+    .blank-xl    { min-height: 380px; }
+
+    /* ── Two-column layout ─────────────────────────────────── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* ── Chapter divider page ──────────────────────────────── */
+    .ch-break {
+      min-height: 30vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 4rem 0;
+    }
+    .ch-break-num {
+      font-family: var(--ff-display);
+      font-size: 8rem;
+      font-weight: 900;
+      color: var(--border);
+      line-height: 1;
+    }
+
+    /* ── Embed container ───────────────────────────────────── */
+    .embed-wrap {
+      margin: 2rem 0;
+      border: 1px solid var(--border);
+      background: var(--bg3);
+      overflow: hidden;
+    }
+    .embed-label {
+      font-family: var(--ff-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      padding: 0.5rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── Sources ───────────────────────────────────────────── */
+    .source-item {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .source-tag {
+      display: inline-block;
+      font-family: var(--ff-mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.15em;
+      padding: 0.15rem 0.5rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    /* ── Scroll reveal ─────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Footer ────────────────────────────────────────────── */
+    footer {
+      padding: 3rem var(--pad);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-family: var(--ff-mono);
+      font-size: 0.6rem;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Progress bar -->
+  <div id="progress"></div>
+
+  <!-- Side navigation -->
+  <nav id="sidenav">
+    <div class="nav-dot active" data-target="hero"  data-label="Cover"></div>
+    <div class="nav-dot" data-target="ch1"   data-label="01 — What Is Transmedia?"></div>
+    <div class="nav-dot" data-target="ch2"   data-label="02 — Year Zero"></div>
+    <div class="nav-dot" data-target="ch3"   data-label="03 — Romanian Mirror"></div>
+    <div class="nav-dot" data-target="ch4"   data-label="04 — The Audience Builds It"></div>
+    <div class="nav-dot" data-target="ch5"   data-label="05 — Campaign Blueprint"></div>
+    <div class="nav-dot" data-target="ch6"   data-label="06 — Business of Rebellion"></div>
+    <div class="nav-dot" data-target="ch7"   data-label="07 — Field Notes"></div>
+    <div class="nav-dot" data-target="ch8"   data-label="08 — My Vision"></div>
+    <div class="nav-dot" data-target="sources" data-label="Sources"></div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- HERO                                                   -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <section id="hero">
+    <div>
+      <div class="hero-eyebrow">TRANSMEDIA VISION DOCUMENT &nbsp;·&nbsp; TRANSMEDIA PRODUCTION MINOR &nbsp;·&nbsp; 2025 / 2026</div>
+      <h1 class="hero-title">CORUP<span>Ț</span>IA<br>UCIDE</h1>
+      <div class="hero-sub">Corruption Kills</div>
+      <div class="hero-meta">
+        A transmedia vision on protest, propaganda,<br>and the politics of platform<br><br>
+        <!-- FILL IN -->
+        [YOUR NAME]<br>
+        [YOUR STUDENT NUMBER]
+      </div>
+    </div>
+    <div class="hero-scroll">↓ &nbsp; scroll to read</div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CHAPTER 1 — WHAT IS TRANSMEDIA?                        -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <section id="ch1">
+    <div class="inner">
+      <div class="ch-label reveal">CHAPTER 01</div>
+      <h2 class="ch-title reveal">What Is<br>Transmedia?</h2>
+      <div class="ch-subtitle reveal">Personal entry point</div>
+
+      <div class="blank blank-large reveal">
+        <div class="blank-label">FILL IN — PERSONAL ENTRY</div>
+        <div class="blank-prompt">Start with the moment, memory or question that pulled you toward this topic. Why transmedia? Why protest? Why Romania? Write in first person, present tense. 3–5 sentences.</div>
+      </div>
+
+      <div class="pull-quote reveal">
+        <div class="blank-label">FILL IN — YOUR OPENING QUOTE</div>
+        <div class="blank-prompt">[A line you would put on the wall. Your own words or someone else's — attributed correctly.]</div>
+      </div>
+
+      <hr class="divider reveal">
+
+      <div class="subhead-mono reveal">THE DEFINITION I KEEP RETURNING TO</div>
+
+      <p class="body-text reveal">Henry Jenkins (2003) describes transmedia storytelling as a process in which integral elements of a fiction get dispersed systematically across multiple delivery channels for the purpose of creating a unified and coordinated entertainment experience.</p>
+
+      <p class="body-text reveal">That definition was written about entertainment. This document applies it to something with higher stakes.</p>
+
+      <div class="pull-quote reveal">
+        "A story told across platforms becomes harder to ignore and harder to silence."
+      </div>
+
+      <div class="subhead-mono reveal">WHAT TRANSMEDIA DOES DIFFERENTLY</div>
+
+      <p class="body-text reveal">Each platform adds a layer. Each layer reaches a different audience. Each audience member brings their own interpretation. The story multiplies. The message spreads through networks that algorithms reward and governments struggle to control.</p>
+
+      <p class="body-text reveal">Jenkins, Ford and Green (2013) call this spreadability — the capacity of content to travel through social networks carried by audiences rather than broadcasters.</p>
+
+      <div class="two-col reveal">
+        <div class="blank blank-large">
+          <div class="blank-label">FILL IN — HAND-DRAWN DIAGRAM</div>
+          <div class="blank-prompt">Your platform diagram. Draw it by hand, photograph it, and drop the image here. Label each platform with one word: urgency, grief, rage, hope.</div>
+        </div>
+        <div>
+          <div class="subhead-mono">WHY PROTEST?</div>
+          <p class="body-text">Because protest lives in scarcity. A march lasts a day. A chant fades. A candle burns out. Transmedia gives protest a memory, a body across time, a way to exist after the moment has passed.</p>
+          <div class="annotation">
+            <div class="blank-label">FILL IN — SIDEBAR ANNOTATION</div>
+            Your personal note here. Something you heard in a lecture, a conversation, a moment that made this click.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CHAPTER 2 — YEAR ZERO                                  -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <section id="ch2">
+    <div class="inner">
+      <div class="ch-label reveal">CHAPTER 02</div>
+      <h2 class="ch-title reveal">The Blueprint</h2>
+      <div class="ch-subtitle reveal">NIN Year Zero ARG — 2007 &nbsp;·&nbsp; 42 Entertainment</div>
+
+      <p class="body-text reveal">Before anyone knew what an ARG was, Nine Inch Nails built one. They called it Year Zero. It remains the most architecturally sophisticated transmedia protest campaign ever produced for a commercial release.</p>
+
+      <div class="subhead-mono reveal">HOW IT STARTED</div>
+
+      <p class="body-text reveal">USB drives appeared on the floor of concert venues in Manchester, Barcelona and Lisbon in February 2007. They contained a single unreleased track: <em>My Violent Heart</em>. No label. No context. A website URL embedded in the file name.</p>
+
+      <p class="body-text reveal">That URL led to parepin.com — a fake government website promoting a fictional drug added to the water supply to keep the population compliant. The audience did the rest.</p>
+
+      <div class="subhead-mono reveal">THE ARCHITECTURE</div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr><th>Element</th><th>Platform</th><th>Function</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="td-label">parepin.com</td><td>Web</td><td>Fake government drug site</td></tr>
+            <tr><td class="td-label">iamtryingtobelieve.com</td><td>Web</td><td>Conspiracy believers forum</td></tr>
+            <tr><td class="td-label">theresistance.net</td><td>Web</td><td>Underground resistance network</td></tr>
+            <tr><td class="td-label">anotherversionofthetruth.com</td><td>Web</td><td>Resistance manifesto</td></tr>
+            <tr><td class="td-label">105th.com</td><td>Web</td><td>Fictional military unit</td></tr>
+            <tr><td class="td-label">Heat-sensitive album sleeve</td><td>Physical</td><td>Revealed hidden URL when touched</td></tr>
+            <tr><td class="td-label">Coded T-shirts</td><td>Physical</td><td>Coordinates to real locations</td></tr>
+            <tr><td class="td-label">Phone numbers in artwork</td><td>Phone</td><td>Recorded messages from fictional characters</td></tr>
+            <tr><td class="td-label">Fake resistance meeting, LA</td><td>Real world</td><td>Players physically gathered at a location</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="embed-wrap reveal">
+        <div class="embed-label">↗ YOUR FIGMA MAP — YEAR ZERO ARG</div>
+        <div class="blank" style="border:none; margin:0;">
+          <div class="blank-label">FILL IN — EMBED YOUR FIGMA BOARD</div>
+          <div class="blank-prompt">Replace this block with your Figma embed. In Figma: Share → Get embed code → paste the &lt;iframe&gt; here. Your full Year Zero transmedia map lives at: <a href="https://www.figma.com/board/nMnK1bgAmZUxXaumBbJVLQ/" target="_blank">figma.com/board/nMnK1bgAmZUxXaumBbJVLQ</a></div>
+        </div>
+      </div>
+
+      <div class="subhead-mono reveal">THE POLITICAL MESSAGE</div>
+
+      <p class="body-text reveal">Year Zero depicted a near-future America under total government control. Citizens were numbed through water supply contamination. A resistance movement formed underground. Players became resistance members. The fiction mirrored the political climate of 2007 — the war in Iraq, the Patriot Act, surveillance expansion — close enough that the line between commentary and story dissolved deliberately.</p>
+
+      <div class="pull-quote reveal">
+        "The audience solved it together. No single player could have done it alone."
+        <cite>— Unfiction.com community documentation</cite>
+      </div>
+
+      <div class="subhead-mono reveal">WHAT THIS TEACHES</div>
+
+      <p class="body-text reveal">A designed ARG requires a production team, a budget, a timeline and a story architecture built before the first piece goes live. The audience experience of discovery is manufactured. The feeling of finding something real is engineered.</p>
+
+      <p class="body-text reveal">That tension — between authentic discovery and designed revelation — runs through everything in this document.</p>
+
+      <div class="blank reveal">
+        <div class="blank-label">FILL IN — YOUR TAKEAWAY FROM YEAR ZERO</div>
+        <div class="blank-prompt">2–3 sentences in your own voice. What does this case study change about how you think about designed transmedia? What would you do differently?</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CHAPTER 3 — ROMANIAN MIRROR                            -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <section id="ch3">
+    <div class="inner">
+      <div class="ch-label reveal">CHAPTER 03</div>
+      <h2 class="ch-title reveal">The Romanian<br>Mirror</h2>
+      <div class="ch-subtitle reveal">Colectiv 2015 &amp; Georgescu 2024 &nbsp;·&nbsp; Same tools. Opposite ethics.</div>
+
+      <div class="embed-wrap reveal">
+        <div class="embed-label">↗ YOUR FIGMA MAP — COLECTIV &amp; GEORGESCU</div>
+        <div class="blank" style="border:none; margin:0;">
+          <div class="blank-label">FILL IN — EMBED YOUR FIGMA BOARD</div>
+          <div class="blank-prompt">Paste your Figma embed here. Your map lives at: <a href="https://www.figma.com/board/WffkfmQE4RueZQY0vxk4sZ/" target="_blank">figma.com/board/WffkfmQE4RueZQY0vxk4sZ</a></div>
+        </div>
+      </div>
+
+      <div class="subhead-mono reveal">COLECTIV — OCTOBER 30, 2015</div>
+
+      <p class="body-text reveal">A fire broke out at the Colectiv nightclub in Bucharest during a rock concert. Illegal pyrotechnics, blocked fire exits, overcrowding permitted by falsified safety certificates. Sixty-four people died — many in hospital, from infections caused by counterfeit disinfectants and systemic healthcare corruption exposed in the weeks that followed.</p>
+
+      <p class="body-text reveal">Journalists published hospital corruption live on Facebook. Survivor testimonies circulated across every platform simultaneously. #Colectiv became a national hashtag within hours. The underground music community mobilised its networks with a speed that press conferences could not match.</p>
+
+      <p class="body-text reveal">Tribute concerts appeared across the country. Protest tracks released. Candles in Colectiv Square photographed and shared by thousands. The chant emerged from the crowd at the November 3rd march — 25,000 people, the largest gathering since the 1989 revolution.</p>
+
+      <div class="pull-quote reveal">
+        "Corupția ucide. Corruption kills. Three words. Five days. A government."
+      </div>
+
+      <p class="body-text reveal">Prime Minister Victor Ponta resigned on November 4th. The government fell in five days. Nobody designed this. There was no production team. The story assembled itself across platforms because the grief was real, the rage was real, and the networks already existed.</p>
+
+      <hr class="divider reveal">
+
+      <div class="subhead-mono reveal">GEORGESCU — NOVEMBER 2024</div>
+
+      <p class="body-text reveal">Călin Georgescu appeared in Romanian polling at zero percent. He won the first round of the presidential election with 22 percent of the vote. He declared no campaign funds. He made no television appearances. His entire campaign lived on TikTok.</p>
+
+      <p class="body-text reveal">A network of over 800 TikTok accounts — dormant for months — activated simultaneously. They posted at the same hours, used the same hashtags, linked to the same Telegram channels and anonymous websites. Romanian intelligence (SRI, 2024) later published a declassified report citing evidence of paid foreign amplification.</p>
+
+      <p class="body-text reveal">The content carried no policy arguments. It carried emotion: fear, nostalgia, pride. Romanian folk music and Orthodox imagery. Nature spirituality and ancestral identity. Anti-globalist messaging dressed in peasant aesthetics. Short videos, optimised for engagement, rewarded by an algorithm that amplifies outrage and identity content.</p>
+
+      <div class="subhead-mono reveal">THE COMPARISON</div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr><th></th><th>Colectiv 2015</th><th>Georgescu 2024</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="td-label">Origin</td><td>Spontaneous</td><td>Coordinated</td></tr>
+            <tr><td class="td-label">Authenticity</td><td>Real grief</td><td>Manufactured authenticity</td></tr>
+            <tr><td class="td-label">Networks used</td><td>Music community, press</td><td>TikTok algorithm, Telegram</td></tr>
+            <tr><td class="td-label">Goal</td><td>Expose truth</td><td>Manufacture consent</td></tr>
+            <tr><td class="td-label">Result</td><td>Government falls</td><td>Election annulled</td></tr>
+            <tr><td class="td-label">Tools</td><td colspan="2" style="text-align:center; color: var(--red);">The same.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pull-quote reveal">
+        "Transmedia protest tools carry no ethics of their own. The difference lives entirely in intent — and algorithms carry neither."
+      </div>
+
+      <div class="blank reveal">
+        <div class="blank-label">FILL IN — YOUR PERSONAL REFLECTION</div>
+        <div class="blank-prompt">You grew up in Romania. You lived through the post-Colectiv decade. You watched Georgescu happen. Write 3–5 sentences in first person about what this comparison means to you personally — not academically.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CHAPTER 4 — THE AUDIENCE BUILDS IT                     -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <section id="ch4">
+    <div class="inner">
+      <div class="ch-label reveal">CHAPTER 04</div>
+      <h2 class="ch-title reveal">The Audience<br>Builds It</h2>
+      <div class="ch-subtitle reveal">This Is America &amp; Lemonade &nbsp;·&nbsp; Emergent transmedia</div>
+
+      <div class="embed-wrap reveal">
+        <div class="embed-label">↗ YOUR FIGMA MAP — THIS IS AMERICA</div>
+        <div class="blank" style="border:none; margin:0;">
+          <div class="blank-label">FILL IN — EMBED YOUR FIGMA BOARD</div>
+          <div class="blank-prompt">Your map lives at: <a href="https://www.figma.com/board/HzxAyJW6iq2z5rp572bS9B/" target="_blank">figma.com/board/HzxAyJW6iq2z5rp572bS9B</a></div>
+        </div>
+      </div>
+
+      <div class="subhead-mono reveal">THIS IS AMERICA — CHILDISH GAMBINO, MAY 5, 2018</div>
+
+      <p class="body-text reveal">Donald Glover and director Hiro Murai released a four-minute music video. Within 24 hours it was the most analyzed piece of media on the internet. The video itself contains the argument: dancing in the foreground entertains and distracts. Behind the performance, in the background, a riot unfolds, horsemen ride, bodies are dragged. Nobody watches the background. Everyone watches the dance.</p>
+
+      <p class="body-text reveal">Glover and Murai released one video. The audience built the transmedia ecosystem around it. Instagram meme culture spread screenshots globally within hours. Twitter hosted frame-by-frame symbol analysis threads. YouTube reaction videos and breakdown essays accumulated millions of views. Reddit communities ran deep theory threads connecting the imagery to American history of racial violence.</p>
+
+      <div class="pull-quote reveal">
+        "The most analyzed music video of 2018 was analyzed by the audience, not the creator."
+      </div>
+
+      <hr class="divider reveal">
+
+      <div class="subhead-mono reveal">LEMONADE — BEYONCÉ, APRIL 2016</div>
+
+      <div class="blank blank-large reveal">
+        <div class="blank-label">FILL IN — YOUR LEMONADE ANALYSIS</div>
+        <div class="blank-prompt">Minimum 150 words in your own voice. Map the platform spread: HBO visual album → streaming → social media → physical album → Formation tour → academic response. How did audiences extend the narrative Beyoncé seeded? What does Lemonade add to your emergent/designed argument?</div>
+      </div>
+
+      <hr class="divider reveal">
+
+      <div class="subhead-mono reveal">DESIGNED VS EMERGENT</div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr><th></th><th>Year Zero</th><th>This Is America</th><th>Lemonade</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="td-label">Architecture</td><td>Fully designed</td><td>Emergent</td><td>Partially seeded</td></tr>
+            <tr><td class="td-label">Who built the transmedia layer</td><td>42 Entertainment</td><td>The audience</td><td>Beyoncé + audience</td></tr>
+            <tr><td class="td-label">Political message</td><td>Explicit fiction</td><td>Real commentary</td><td>Personal + political</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="body-text reveal">The distinction matters for anyone designing a campaign. A designed ARG requires total architecture built in advance. An emergent ARG requires content dense enough with meaning that audiences build the structure themselves.</p>
+
+      <div class="pull-quote reveal">
+        "The most powerful transmedia protest work creates the conditions for both."
+      </div>
+
+      <div class="blank reveal">
+        <div class="blank-label">FILL IN — YOUR SYNTHESIS</div>
+        <div class="blank-prompt">2–3 sentences connecting this chapter to Chapter 3. What does the designed/emergent distinction tell you about Colectiv (emergent) versus Georgescu (designed to feel emergent)?</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CHAPTER 5 — CAMPAIGN BLUEPRINT                         -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <section id="ch5">
+    <div class="inner">
+      <div class="ch-label reveal">CHAPTER 05</div>
+      <h2 class="ch-title reveal">The Campaign<br>Blueprint</h2>
+      <div class="ch-subtitle reveal">CORUPȚIA UCIDE — The transmedia campaign</div>
+
+      <div class="blank reveal">
+        <div class="blank-label">FILL IN — CAMPAIGN CONCEPT</div>
+        <div class="blank-prompt">2–3 sentences. What does the campaign do? Who does it target? What truth does it surface or amplify?</div>
+      </div>
+
+      <div class="subhead-mono reveal">PLATFORM MAP</div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr><th>Platform</th><th>Role</th><th>Content type</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="td-label">Instagram</td><td>Entry point — visual archive</td><td>Protest imagery, historical parallels</td></tr>
+            <tr><td class="td-label">Spotify playlist</td><td>Emotional layer</td><td>Romanian protest music, curated context</td></tr>
+            <tr><td class="td-label">Campaign website</td><td>Depth layer</td><td>Long-form investigation, timeline, sources</td></tr>
+            <tr><td class="td-label">Physical scrapbook + QR</td><td>Bridge — physical to digital</td><td>
+              <div class="blank-label" style="margin:0">FILL IN — QR DESTINATION</div>
+            </td></tr>
+            <tr><td class="td-label">Manifesto (RO)</td><td>Core text</td><td><em>See below</em></td></tr>
+            <tr><td class="td-label">Manifesto (EN)</td><td>Core text</td><td><em>See below</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="blank blank-xl reveal">
+        <div class="blank-label">FILL IN — PLATFORM MAP DIAGRAM</div>
+        <div class="blank-prompt">Drop your platform map diagram here. This can be a screenshot of your Figma diagram, a hand-drawn image, or an embedded iframe. Show how each platform connects to the others.</div>
+      </div>
+
+      <div class="subhead-mono reveal">THE MANIFESTO</div>
+
+      <div class="two-col reveal">
+        <div class="blank blank-large">
+          <div class="blank-label">FILL IN — MANIFESTO (ROMÂNĂ)</div>
+          <div class="blank-prompt">Sub 200 de cuvinte. Ceva pe care l-ai semna cu numele tău.</div>
+        </div>
+        <div class="blank blank-large">
+          <div class="blank-label">FILL IN — MANIFESTO (ENGLISH)</div>
+          <div class="blank-prompt">Under 200 words. Something you would put your name on.</div>
+        </div>
+      </div>
+
+      <div class="subhead-mono reveal">CAMPAIGN TIMELINE</div>
+
+      <div class="blank blank-large reveal">
+        <div class="blank-label">FILL IN — WEEK-BY-WEEK TIMELINE</div>
+        <div class="blank-prompt">Map your campaign week by week, platform by platform. What goes live when? What triggers what?</div>
+      </div>
+
+      <div class="subhead-mono reveal">INSTAGRAM MOCKUPS</div>
+
+      <div class="blank blank-xl reveal">
+        <div class="blank-label">FILL IN — 3 TO 5 INSTAGRAM MOCKUPS</div>
+        <div class="blank-prompt">Drop your designed Instagram post mockups here. These should show the visual language of the campaign — what someone would see scrolling past.</div>
+      </div>
+
+      <div class="subhead-mono reveal">SPOTIFY PLAYLIST</div>
+
+      <div class="embed-wrap reveal">
+        <div class="embed-label">↗ EMBED SPOTIFY PLAYLIST</div>
+        <div class="blank" style="border:none; margin:0; min-height:80px;">
+          <div class="blank-label">FILL IN — SPOTIFY EMBED</div>
+          <div class="blank-prompt">In Spotify: right-click your playlist → Share → Embed playlist → copy the &lt;iframe&gt; code and paste it here.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CHAPTER 6 — BUSINESS OF REBELLION                      -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <section id="ch6">
+    <div class="inner">
+      <div class="ch-label reveal">CHAPTER 06</div>
+      <h2 class="ch-title reveal">The Business<br>of Rebellion</h2>
+      <div class="ch-subtitle reveal">Budget &nbsp;·&nbsp; KPIs &nbsp;·&nbsp; Risk analysis</div>
+
+      <p class="body-text reveal">A campaign with no budget plan is a campaign that does not launch.</p>
+
+      <div class="subhead-mono reveal">BUDGET BREAKDOWN</div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Item</th><th>Estimated cost</th></tr></thead>
+          <tbody>
+            <tr><td><div class="blank-label" style="margin:0">FILL IN</div></td><td><div class="blank-label" style="margin:0">€</div></td></tr>
+            <tr><td><div class="blank-label" style="margin:0">FILL IN</div></td><td><div class="blank-label" style="margin:0">€</div></td></tr>
+            <tr><td><div class="blank-label" style="margin:0">FILL IN</div></td><td><div class="blank-label" style="margin:0">€</div></td></tr>
+            <tr><td><div class="blank-label" style="margin:0">FILL IN</div></td><td><div class="blank-label" style="margin:0">€</div></td></tr>
+            <tr><td><strong>Total</strong></td><td><strong><div class="blank-label" style="margin:0">€ TOTAL</div></strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="subhead-mono reveal">THREE KPIs</div>
+
+      <div class="blank reveal">
+        <div class="blank-label">KPI 1 — FILL IN NAME</div>
+        <div class="blank-prompt">What you measure, how you measure it, what success looks like.</div>
+      </div>
+      <div class="blank reveal">
+        <div class="blank-label">KPI 2 — FILL IN NAME</div>
+        <div class="blank-prompt">What you measure, how you measure it, what success looks like.</div>
+      </div>
+      <div class="blank reveal">
+        <div class="blank-label">KPI 3 — FILL IN NAME</div>
+        <div class="blank-prompt">What you measure, how you measure it, what success looks like.</div>
+      </div>
+
+      <div class="subhead-mono reveal">RISK ANALYSIS</div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Response</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="blank-label" style="margin:0">FILL IN</div></td>
+              <td><div class="blank-label" style="margin:0">H/M/L</div></td>
+              <td><div class="blank-label" style="margin:0">H/M/L</div></td>
+              <td><div class="blank-label" style="margin:0">FILL IN</div></td>
+            </tr>
+            <tr>
+              <td><div class="blank-label" style="margin:0">FILL IN</div></td>
+              <td><div class="blank-label" style="margin:0">H/M/L</div></td>
+              <td><div class="blank-label" style="margin:0">H/M/L</div></td>
+              <td><div class="blank-label" style="margin:0">FILL IN</div></td>
+            </tr>
+            <tr>
+              <td><div class="blank-label" style="margin:0">FILL IN</div></td>
+              <td><div class="blank-label" style="margin:0">H/M/L</div></td>
+              <td><div class="blank-label" style="margin:0">H/M/L</div></td>
+              <td><div class="blank-label" style="margin:0">FILL IN</div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="subhead-mono reveal">THE IB LENS</div>
+
+      <div class="blank reveal">
+        <div class="blank-label">FILL IN — INTERNATIONAL BROADCASTING CONTEXT</div>
+        <div class="blank-prompt">2–3 sentences connecting your campaign to international broadcasting principles, funding models, or distribution standards relevant to your minor.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CHAPTER 7 — FIELD NOTES                                -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <section id="ch7">
+    <div class="inner">
+      <div class="ch-label reveal">CHAPTER 07</div>
+      <h2 class="ch-title reveal">Field Notes</h2>
+      <div class="ch-subtitle reveal">This chapter was written during the minor, not after it.</div>
+
+      <div class="blank reveal">
+        <div class="blank-label">FILL IN — GUEST LECTURER #1 · [NAME] · [DATE]</div>
+        <div class="blank-prompt">One quote from this lecturer and your response to it. 2–3 sentences on what it added to your thinking.</div>
+      </div>
+
+      <div class="blank reveal">
+        <div class="blank-label">FILL IN — GUEST LECTURER #2 · [NAME] · [DATE]</div>
+        <div class="blank-prompt">One quote from this lecturer and your response to it. 2–3 sentences on what it added to your thinking.</div>
+      </div>
+
+      <hr class="divider reveal">
+
+      <div class="blank reveal">
+        <div class="blank-label">FILL IN — PEER DEBATE SESSION · [DATE]</div>
+        <div class="blank-prompt">The question you argued. Your position going in. Your position coming out. What shifted in 2–3 sentences.</div>
+      </div>
+
+      <div class="blank reveal">
+        <div class="blank-label">FILL IN — COACH SESSION · [DATE]</div>
+        <div class="blank-prompt">One thing your coach said that redirected your thinking.</div>
+      </div>
+
+      <hr class="divider reveal">
+
+      <div class="blank blank-large reveal">
+        <div class="blank-label">FILL IN — A MOMENT FROM A FIELD TRIP OR EVENT</div>
+        <div class="blank-prompt">One moment — a thing you saw, heard or felt — that made something click about transmedia. Write it like a journal entry. First person. Present tense.</div>
+      </div>
+
+      <div class="blank reveal">
+        <div class="blank-label">FILL IN — READING THAT SURPRISED ME</div>
+        <div class="blank-prompt">Book or article title, author, year. One quote. What you expected vs. what the text argued. Where your thinking moved in the gap between the two.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CHAPTER 8 — MY VISION                                  -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <section id="ch8">
+    <div class="inner">
+      <div class="ch-label reveal">CHAPTER 08</div>
+      <h2 class="ch-title reveal">My Vision</h2>
+      <div class="ch-subtitle reveal">What transmedia protest must do next</div>
+
+      <p class="body-text reveal">Transmedia protest works. Colectiv proved it. The tools are real, the reach is real, the political consequences are real. Georgescu proved that too — and proved something more uncomfortable: the same infrastructure that spreads truth spreads manufactured consent with equal efficiency.</p>
+
+      <p class="body-text reveal">The algorithm rewards engagement. Engagement rewards emotion. Emotion rewards identity content. A protest movement and a disinformation campaign both understand this. Both use it. The difference lives entirely in ethics and intent, and algorithms carry neither.</p>
+
+      <div class="pull-quote reveal">
+        "Spreadability travels in every direction."
+        <cite>— after Jenkins, Ford &amp; Green, 2013</cite>
+      </div>
+
+      <div class="subhead-mono reveal">WHAT THIS MEANS FOR TRANSMEDIA PRACTITIONERS</div>
+
+      <p class="body-text reveal">The audience is no longer a passive receiver. Jenkins (2003) established that. What the Georgescu case adds is a warning: the participatory audience can be manufactured. Organic reach can be simulated. Grassroots can be performed.</p>
+
+      <p class="body-text reveal">For anyone designing transmedia for social change, this creates a responsibility. The architecture of a campaign carries an implicit claim about authenticity. When that claim is false — when the grassroots feeling is engineered — the medium itself is damaged.</p>
+
+      <hr class="divider divider-red reveal">
+
+      <div class="blank blank-xl reveal">
+        <div class="blank-label">FILL IN — YOUR ORIGINAL ARGUMENT (200–300 WORDS)</div>
+        <div class="blank-prompt">
+          This is the most important section of the document. Write from these prompts:<br><br>
+          The three things I believe transmedia protest must do in the age of algorithmic manipulation are...<br><br>
+          The one thing Colectiv did that cannot be replicated by a production team is...<br><br>
+          The question I leave this minor with is...
+        </div>
+      </div>
+
+      <div class="blank blank-large reveal">
+        <div class="blank-label">FILL IN — FINAL IMAGE</div>
+        <div class="blank-prompt">One image, photograph or drawing that represents your vision. Drop it here. Caption it in one sentence below the image.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- SOURCES                                                -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <section id="sources">
+    <div class="inner">
+      <div class="ch-label reveal">SOURCES</div>
+      <h2 class="ch-title reveal">References</h2>
+      <div class="ch-subtitle reveal">Academic &amp; internet sources</div>
+
+      <div class="subhead-mono reveal">ACADEMIC</div>
+
+      <div class="source-item reveal">
+        <span class="source-tag">ACADEMIC</span><br>
+        Jenkins, H. (2003). <em>Transmedia Storytelling.</em> MIT Technology Review.
+      </div>
+      <div class="source-item reveal">
+        <span class="source-tag">ACADEMIC</span><br>
+        Jenkins, H., Ford, S., and Green, J. (2013). <em>Spreadable Media.</em> New York University Press.
+      </div>
+      <div class="source-item reveal">
+        <span class="source-tag">ACADEMIC</span><br>
+        Miller, C.H. (
+          <div class="blank-label" style="display:inline; margin:0">YEAR</div>
+        ). <em>Digital Storytelling.</em>
+        <div class="blank-label" style="margin:0">COMPLETE CITATION</div>
+      </div>
+      <div class="source-item reveal">
+        <span class="source-tag">ACADEMIC</span><br>
+        <div class="blank">
+          <div class="blank-label">FILL IN — ACADEMIC ARTICLE #4</div>
+          <div class="blank-prompt">Search Google Scholar: "transmedia activism" or "ARG political participation". Cite in APA format.</div>
+        </div>
+      </div>
+      <div class="source-item reveal">
+        <span class="source-tag">ACADEMIC</span><br>
+        <div class="blank">
+          <div class="blank-label">FILL IN — ACADEMIC ARTICLE #5</div>
+          <div class="blank-prompt">Search New Media and Society journal. Cite in APA format.</div>
+        </div>
+      </div>
+
+      <div class="subhead-mono reveal">PRIMARY SOURCES</div>
+
+      <div class="source-item reveal">
+        <span class="source-tag">INTELLIGENCE REPORT</span><br>
+        SRI Romania (2024). <em>Georgescu Investigation — Declassified Report.</em>
+        <div class="blank-label" style="margin:0">COMPLETE CITATION WITH URL</div>
+      </div>
+      <div class="source-item reveal">
+        <span class="source-tag">DOCUMENTARY</span><br>
+        Nanau, A. (dir.) (2019). <em>Colectiv.</em> [Documentary film].
+      </div>
+      <div class="source-item reveal">
+        <span class="source-tag">CASE STUDY</span><br>
+        42 Entertainment (2007). <em>Year Zero ARG.</em>
+        <div class="blank-label" style="margin:0">COMPLETE CITATION</div>
+      </div>
+
+      <div class="subhead-mono reveal">INTERNET SOURCES</div>
+
+      <div class="source-item reveal">
+        <div class="blank">
+          <div class="blank-label">FILL IN — INTERNET SOURCE #1</div>
+          <div class="blank-prompt">Blog, article or online item. Include URL and date accessed.</div>
+        </div>
+      </div>
+      <div class="source-item reveal">
+        <div class="blank">
+          <div class="blank-label">FILL IN — INTERNET SOURCE #2</div>
+          <div class="blank-prompt">Blog, article or online item. Include URL and date accessed.</div>
+        </div>
+      </div>
+      <div class="source-item reveal">
+        <div class="blank">
+          <div class="blank-label">FILL IN — INTERNET SOURCE #3</div>
+          <div class="blank-prompt">Blog, article or online item. Include URL and date accessed.</div>
+        </div>
+      </div>
+      <div class="source-item reveal">
+        <div class="blank">
+          <div class="blank-label">FILL IN — INTERNET SOURCE #4</div>
+          <div class="blank-prompt">Blog, article or online item. Include URL and date accessed.</div>
+        </div>
+      </div>
+      <div class="source-item reveal">
+        <div class="blank">
+          <div class="blank-label">FILL IN — INTERNET SOURCE #5</div>
+          <div class="blank-prompt">Blog, article or online item. Include URL and date accessed.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    CORUPȚIA UCIDE &nbsp;·&nbsp; A Transmedia Vision Document &nbsp;·&nbsp; Transmedia Production Minor 2025/2026
+  </footer>
+
+  <script>
+    // ── Reading progress bar ─────────────────────────────────
+    const progressBar = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const pct   = (window.scrollY / total) * 100;
+      progressBar.style.width = pct + '%';
+    });
+
+    // ── Scroll reveal ────────────────────────────────────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── Side nav dots ────────────────────────────────────────
+    const dots    = document.querySelectorAll('.nav-dot');
+    const sections = ['hero','ch1','ch2','ch3','ch4','ch5','ch6','ch7','ch8','sources'];
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const target = document.getElementById(dot.dataset.target);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    const secObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const id  = e.target.id;
+          const idx = sections.indexOf(id);
+          dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) secObserver.observe(el);
+    });
+  </script>
+
+</body>
+</html>
